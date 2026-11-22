@@ -22,7 +22,7 @@ jogador ──HTTPS──> CloudFront ──┬── /             -> S3 (priva
                                                                          └─> SES (e-mail ao organizador)
 ```
 
-- Conta AWS `494110627220`, região `sa-east-1`. O Terraform recusa rodar em outra conta.
+- Conta AWS `494110627220`, região `us-east-1`. O Terraform recusa rodar em outra conta.
 - O e-mail de destino fica só em `infra/terraform.tfvars` (fora do git) e na função.
 - Cada jogador só envia o próprio cadastro. Não existe rota que leia cadastros.
 

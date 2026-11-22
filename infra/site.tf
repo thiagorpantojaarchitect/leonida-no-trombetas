@@ -1,6 +1,6 @@
 # Site estático: bucket privado, servido só pelo CloudFront.
 resource "aws_s3_bucket" "site" {
-  bucket = "${var.projeto}-site-${var.conta_aws}"
+  bucket = "${var.projeto}-site-${var.conta_aws}-${var.regiao}"
 }
 resource "aws_s3_bucket_public_access_block" "site" {
   bucket                  = aws_s3_bucket.site.id

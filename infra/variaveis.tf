@@ -11,7 +11,7 @@ variable "conta_aws" {
 variable "regiao" {
   description = "Região do site, da função e da tabela."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-1"
 }
 variable "email_destino" {
   description = "E-mail que recebe os cadastros. Fica só em terraform.tfvars (fora do git) e na função."

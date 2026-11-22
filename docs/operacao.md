@@ -8,11 +8,11 @@
 
 ## Ver os cadastros
 - Chegam por e-mail, um por jogador (telefone repetido não gera outro e-mail).
-- Tabela: `aws dynamodb scan --table-name leonida-trombetas-cadastros --region sa-east-1`
+- Tabela: `aws dynamodb scan --table-name leonida-trombetas-cadastros --region us-east-1`
 - Itens com `email_enviado = false` são cadastros cujo aviso falhou (por exemplo, SES ainda não verificado).
 
 ## Apagar o cadastro de alguém (pedido do titular)
-Use `aws dynamodb delete-item` na tabela `leonida-trombetas-cadastros` (região `sa-east-1`),
+Use `aws dynamodb delete-item` na tabela `leonida-trombetas-cadastros` (região `us-east-1`),
 com a chave `{"telefone":{"S":"<só os dígitos, com DDD>"}}`.
 
 ## Custo

@@ -17,7 +17,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_PAPEL_SITE }}
-          aws-region: sa-east-1
+          aws-region: us-east-1
       - name: Compilar e testar
         working-directory: jogo
         run: npm ci && npm test

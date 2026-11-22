@@ -2,7 +2,7 @@
 set -euo pipefail
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTA_ESPERADA="494110627220"
-REGIAO="${AWS_REGION:-sa-east-1}"
+REGIAO="${AWS_REGION:-us-east-1}"
 export AWS_REGION="$REGIAO" AWS_PAGER=""
 conferir_conta() {
   local conta
