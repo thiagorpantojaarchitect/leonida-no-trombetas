@@ -8,3 +8,6 @@ infra/terraform.tfvars
 infra/plano.tfplan
 .DS_Store
 *.glb
+*.tfplan
+plano-restauracao_*.txt
+*.tfstate*

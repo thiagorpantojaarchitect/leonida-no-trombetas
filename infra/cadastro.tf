@@ -1,6 +1,6 @@
 # Cadastro: API HTTP -> Lambda -> DynamoDB + e-mail pelo SES.
 resource "aws_dynamodb_table" "cadastros" {
-  name                        = "${var.projeto}-cadastros"
+  name                        = "${var.projeto}-cadastros-v2"
   billing_mode                = "PAY_PER_REQUEST"
   hash_key                    = "telefone"
   deletion_protection_enabled = true
@@ -9,7 +9,7 @@ resource "aws_dynamodb_table" "cadastros" {
     type = "S"
   }
   point_in_time_recovery { enabled = true }
-  server_side_encryption { enabled = true }
+  # Sem server_side_encryption: chave própria da AWS. A chave gerenciada (aws/dynamodb) ficou inacessível na suspensão da conta e a AWS arquivou a tabela antiga em 14/12/2026; ela restou só como backup.
 }
 
 resource "aws_sesv2_email_identity" "destino" {
