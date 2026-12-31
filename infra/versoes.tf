@@ -23,7 +23,7 @@ provider "aws" {
 }
 
 locals {
-  tags        = { Projeto = var.projeto, Gerenciado = "terraform", Dono = "diariodeleonida" }
+  tags        = { empresa = "easynext-cloud", projeto = var.projeto, cliente = "diario-de-leonida", ambiente = "prod", gerenciado = "terraform", dominio = var.zona_dns, endereco = var.dominio }
   tem_dominio = var.dominio != ""
   tem_github  = var.github_repo != ""
 }
