@@ -1,4 +1,4 @@
-# O filtro por etiqueta só conta depois de ativar a etiqueta de custo "Projeto" no Billing
+# O filtro por etiqueta só conta depois de ativar a etiqueta de custo "projeto" no Billing
 # (scripts/ativar-etiqueta-custo.sh; leva até 24 h para aparecer).
 # Alerta de custo: avisa por e-mail aos 80% do limite e na previsão de estouro.
 resource "aws_budgets_budget" "mensal" {
@@ -9,7 +9,7 @@ resource "aws_budgets_budget" "mensal" {
   time_unit    = "MONTHLY"
   cost_filter {
     name   = "TagKeyValue"
-    values = [format("user:Projeto$%s", var.projeto)]
+    values = [format("user:projeto$%s", var.projeto)]
   }
   notification {
     comparison_operator        = "GREATER_THAN"
